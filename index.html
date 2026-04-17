@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prakhar Bhandari &mdash; Portfolio</title>
-    <meta name="description" content="Portfolio of Prakhar Bhandari, AI Systems Engineer. A career in chapters — Prologue, HestaBit, BusinessNext — with a cinematic, Battlefield-1-inspired treatment.">
+    <meta name="description" content="Portfolio of Prakhar Bhandari, AI Systems Engineer. A career in chapters — BusinessNext, HestaBit, Prologue — with a cinematic, Battlefield-1-inspired treatment.">
     <meta name="theme-color" content="#14110f">
 
     <meta property="og:type" content="website">
@@ -60,9 +60,10 @@
 
         <!--
             ═══════════════════════════════════════════════════════════════
-            01 — ANTHOLOGY HERO + STORY PICKER
-            The cover page of the book. Tank hero + operator dog-tag,
-            followed by a grid of tiles to navigate between War Stories.
+            01 — ANTHOLOGY HERO + CHAPTER PICKER
+            Page is ordered reverse-chronologically (most recent first).
+            Chapter numbers reflect reading order, not the order events
+            happened: Chapter I is the *current* role.
             ═══════════════════════════════════════════════════════════════
         -->
         <section class="anthology" id="anthology">
@@ -72,7 +73,7 @@
             <div class="anthology__cover">
                 <p class="anthology__dedication">FOR EVERYONE WHO BUILDS SYSTEMS IN THE FOG<br>&mdash; AND KEEPS GOING.</p>
                 <h1 class="anthology__title"><span>CAMPAIGNS</span></h1>
-                <p class="anthology__sub">A CAREER IN CHAPTERS &mdash; AND COUNTING</p>
+                <p class="anthology__sub">A CAREER IN CHAPTERS &mdash; LATEST FIRST</p>
 
                 <div class="dogtag" id="dogtag">
                     <div class="dogtag__chain" aria-hidden="true"></div>
@@ -87,30 +88,9 @@
                 </div>
             </div>
 
-            <div class="picker" aria-label="Choose a chapter">
-                <h2 class="picker__heading">CHOOSE A CHAPTER</h2>
+            <div class="picker" aria-label="Choose a section">
+                <h2 class="picker__heading">CHOOSE A SECTION</h2>
                 <div class="picker__grid">
-                    <a class="tile tile--prologue" href="#prologue">
-                        <span class="tile__era">2019 &mdash; 2023</span>
-                        <span class="tile__place">Dehradun, India</span>
-                        <span class="tile__title">Prologue</span>
-                        <span class="tile__sub">First Marks</span>
-                        <span class="tile__status">READ</span>
-                    </a>
-                    <a class="tile tile--story-i" href="#war-story-i">
-                        <span class="tile__era">2023 &mdash; Aug 2025</span>
-                        <span class="tile__place">Noida, India</span>
-                        <span class="tile__title">Chapter I</span>
-                        <span class="tile__sub">HestaBit</span>
-                        <span class="tile__status">COMPLETED</span>
-                    </a>
-                    <a class="tile tile--story-ii tile--active" href="#war-story-ii">
-                        <span class="tile__era">Aug 2025 &mdash; Present</span>
-                        <span class="tile__place">Noida, India</span>
-                        <span class="tile__title">Chapter II</span>
-                        <span class="tile__sub">BusinessNext</span>
-                        <span class="tile__status">ACTIVE</span>
-                    </a>
                     <a class="tile tile--codex" href="#codex">
                         <span class="tile__era">REFERENCE</span>
                         <span class="tile__place">Tech I reach for first</span>
@@ -118,8 +98,29 @@
                         <span class="tile__sub">Languages, AI/ML, Infra</span>
                         <span class="tile__status">INDEX</span>
                     </a>
+                    <a class="tile tile--story-current tile--active" href="#war-story-ii">
+                        <span class="tile__era">Aug 2025 &mdash; Present</span>
+                        <span class="tile__place">Noida, India</span>
+                        <span class="tile__title">Chapter I</span>
+                        <span class="tile__sub">BusinessNext</span>
+                        <span class="tile__status">ACTIVE</span>
+                    </a>
+                    <a class="tile tile--story-prev" href="#war-story-i">
+                        <span class="tile__era">2023 &mdash; Aug 2025</span>
+                        <span class="tile__place">Noida, India</span>
+                        <span class="tile__title">Chapter II</span>
+                        <span class="tile__sub">HestaBit</span>
+                        <span class="tile__status">COMPLETED</span>
+                    </a>
+                    <a class="tile tile--prologue" href="#prologue">
+                        <span class="tile__era">2019 &mdash; 2023</span>
+                        <span class="tile__place">Dehradun, India</span>
+                        <span class="tile__title">Prologue</span>
+                        <span class="tile__sub">First Marks</span>
+                        <span class="tile__status">READ</span>
+                    </a>
                 </div>
-                <a class="picker__begin" href="#prologue">
+                <a class="picker__begin" href="#codex">
                     <span class="picker__begin-bracket">[</span>
                     <span class="picker__begin-text">BEGIN</span>
                     <span class="picker__begin-bracket">]</span>
@@ -129,124 +130,76 @@
 
         <!--
             ═══════════════════════════════════════════════════════════════
-            02 — PROLOGUE: "First Marks"
-            Brief origin story. Equivalent to BF1's "Storm of Steel".
+            02 — SKILLS & TOOLS — at the top so recruiters can scan fast
             ═══════════════════════════════════════════════════════════════
         -->
-        <article class="war-story war-story--prologue" id="prologue">
-            <header class="title-card">
+        <section class="codex" id="codex">
+            <header class="title-card title-card--small">
                 <div class="title-card__frame">
-                    <p class="title-card__era">2019 &mdash; 2023</p>
-                    <p class="title-card__place">Dehradun, India</p>
-                    <h2 class="title-card__title">PROLOGUE</h2>
-                    <p class="title-card__subtitle"><em>First Marks.</em></p>
-                    <p class="title-card__role">B.Tech in Computer Science &middot; ML &amp; AI</p>
-                    <blockquote class="title-card__quote">&ldquo;Always been fascinated by machines, robots, and how humans work. That&rsquo;s what pulled me in.&rdquo;</blockquote>
-                    <p class="title-card__dedication">FOR THE TEACHERS WHO LET A CURIOUS STUDENT POKE AT STRANGE THINGS.</p>
-                </div>
-            </header>
-            <div class="story-body">
-                <p class="story-body__lead" data-typewriter>&mdash; Enrolled in Computer Science with a specialization in Machine Learning &amp; Artificial Intelligence. Graphic Era University, Dehradun. Graduated 2023 &mdash; CGPA <span class="t">8.34</span>.</p>
-                <p>Picked up the fundamentals the long way &mdash; Andrew Ng&rsquo;s courses and the other pioneers of the field &mdash; and spent the degree exploring a wide surface of ML and AI concepts. Not deep in any single one yet, but wide enough to recognise the shape of most problems when I saw them.</p>
-                <p class="story-body__sig">&mdash; End of Prologue. &mdash;</p>
-            </div>
-        </article>
-
-        <!--
-            ═══════════════════════════════════════════════════════════════
-            03 — WAR STORY I: "Signals from the Noise"
-            Theater: Noida, AdTech Front. Company: HestaBit. 2023 - Aug 2025.
-            ═══════════════════════════════════════════════════════════════
-        -->
-        <article class="war-story war-story--i" id="war-story-i">
-            <header class="title-card">
-                <div class="title-card__frame">
-                    <p class="title-card__era">2023 &mdash; August 2025</p>
-                    <p class="title-card__place">Noida, India</p>
-                    <p class="title-card__chapter">CHAPTER I</p>
-                    <h2 class="title-card__title">HESTABIT</h2>
-                    <p class="title-card__subtitle"><em>Signals from the Noise.</em></p>
-                    <p class="title-card__role">Associate Software Engineer (AI) &middot; AI Division</p>
-                    <blockquote class="title-card__quote">&ldquo;Every campaign begins the same way. Somebody hands you a radio and a terrain map that&rsquo;s already out of date.&rdquo;</blockquote>
-                    <p class="title-card__dedication">FOR THE JUNIOR ENGINEERS WHO GET HANDED PRODUCTION BEFORE THEY GET HANDED A BADGE.</p>
+                    <p class="title-card__era">REFERENCE</p>
+                    <p class="title-card__place">What I reach for first</p>
+                    <h2 class="title-card__title">SKILLS &amp; TOOLS</h2>
+                    <p class="title-card__subtitle">Languages, frameworks, infrastructure.</p>
                 </div>
             </header>
 
-            <div class="chapter-intro">
-                <p class="chapter-intro__lead">First company out of college. Started with zero industry experience; climbed fast and ended up the engineer the team called when no one else could get something done. Pivotal member of the AI unit by the end of the tour.</p>
+            <div class="codex__entries">
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">01</span>
+                        <h3 class="codex__entry-title">Languages</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>Python</span><span>SQL</span><span>C</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">02</span>
+                        <h3 class="codex__entry-title">AI &amp; Machine Learning</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>HuggingFace</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">03</span>
+                        <h3 class="codex__entry-title">GenAI Systems</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>RAG</span><span>Multi-Agent</span><span>LLM Evaluation</span><span>Semantic Layers</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">04</span>
+                        <h3 class="codex__entry-title">Databases</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>PostgreSQL</span><span>MySQL</span><span>MSSQL</span><span>MongoDB</span><span>Pinecone</span><span>Milvus</span><span>Weaviate</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">05</span>
+                        <h3 class="codex__entry-title">Development Tools</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>GitHub Copilot</span><span>Claude Code</span><span>OpenAI Codex</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">06</span>
+                        <h3 class="codex__entry-title">Backend &amp; Infrastructure</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>FastAPI</span><span>Docker</span><span>CUDA</span><span>Git</span></div>
+                </div>
+                <div class="codex__entry">
+                    <div class="codex__entry-head">
+                        <span class="codex__entry-n">07</span>
+                        <h3 class="codex__entry-title">Computer Vision</h3>
+                    </div>
+                    <div class="codex__entry-tags"><span>OpenCV</span><span>Ultralytics YOLO</span></div>
+                </div>
             </div>
-
-            <div class="missions">
-                <section class="mission">
-                    <div class="mission__marker">
-                        <span class="mission__num">01</span>
-                    </div>
-                    <div class="mission__body">
-                        <h3 class="mission__title">The Mayday Agent</h3>
-                        <ul class="mission__objectives">
-                            <li>Built an SMS-based AI sales agent automating qualification and scheduling end-to-end.</li>
-                            <li>Generated over <span class="t">17,000 qualified leads</span> for solar installation campaigns.</li>
-                            <li>Designed the dialog flow, retry logic, and escalation paths.</li>
-                        </ul>
-                        <div class="mission__stack">LLM &middot; FastAPI &middot; SMS Messaging &middot; Python</div>
-                    </div>
-                </section>
-
-                <section class="mission">
-                    <div class="mission__marker">
-                        <span class="mission__num">02</span>
-                    </div>
-                    <div class="mission__body">
-                        <h3 class="mission__title">Spin and Steel</h3>
-                        <ul class="mission__objectives">
-                            <li>Developed a proprietary computer-vision algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage.</li>
-                            <li>Achieved <span class="t">87% benchmark accuracy</span> against commercial systems.</li>
-                            <li>Ran on commodity GPU with <span class="t">CUDA</span>-accelerated inference.</li>
-                        </ul>
-                        <div class="mission__stack">OpenCV &middot; Ultralytics YOLO &middot; CUDA &middot; Python</div>
-                    </div>
-                </section>
-
-                <section class="mission">
-                    <div class="mission__marker">
-                        <span class="mission__num">03</span>
-                    </div>
-                    <div class="mission__body">
-                        <h3 class="mission__title">Through Noise and Signal</h3>
-                        <ul class="mission__objectives">
-                            <li>Led development of a production-grade <span class="t">multi-agent</span> AI platform for the AdTech domain: <span class="t">RAG</span>, SQL agents, ML forecasting, and multimodal interfaces.</li>
-                            <li>Designed modular <span class="t">LangGraph</span>-based orchestration for intent-driven routing and contextual execution.</li>
-                            <li>Deployed hybrid <span class="t">RAG</span> pipelines using semantic retrieval and reranking for business analytics workflows.</li>
-                        </ul>
-                        <div class="mission__stack">LangGraph &middot; RAG &middot; SQL Agents &middot; Python</div>
-                    </div>
-                </section>
-
-                <section class="mission">
-                    <div class="mission__marker">
-                        <span class="mission__num">04</span>
-                    </div>
-                    <div class="mission__body">
-                        <h3 class="mission__title">Models of the Market</h3>
-                        <ul class="mission__objectives">
-                            <li>Built ML forecasting models for ad metrics including CTR, conversion rate, and campaign spend optimization.</li>
-                            <li>Packaged inference behind <span class="t">FastAPI</span> endpoints for product integration.</li>
-                        </ul>
-                        <div class="mission__stack">Scikit-learn &middot; PyTorch &middot; FastAPI &middot; Python</div>
-                    </div>
-                </section>
-            </div>
-
-            <footer class="war-story__epilogue">
-                <p class="war-story__stamp">COMPLETED TOUR &middot; August 2025</p>
-                <p class="war-story__close">&mdash; End of Chapter I. &mdash;</p>
-            </footer>
-        </article>
+        </section>
 
         <!--
             ═══════════════════════════════════════════════════════════════
-            04 — WAR STORY II: "The Compiler's Law"
-            Theater: Noida, DataNext Front. Company: BusinessNext. Aug 2025 - Present.
+            03 — CHAPTER I (current) — BusinessNext, Aug 2025–Present
+            Kept id="war-story-ii" (was labelled Chapter II chronologically).
             ═══════════════════════════════════════════════════════════════
         -->
         <article class="war-story war-story--ii" id="war-story-ii">
@@ -254,7 +207,7 @@
                 <div class="title-card__frame">
                     <p class="title-card__era">August 2025 &mdash; Present</p>
                     <p class="title-card__place">Noida, India</p>
-                    <p class="title-card__chapter">CHAPTER II</p>
+                    <p class="title-card__chapter">CHAPTER I</p>
                     <h2 class="title-card__title">BUSINESSNEXT</h2>
                     <p class="title-card__subtitle"><em>The Compiler&rsquo;s Law.</em></p>
                     <p class="title-card__role">AI Systems Engineer &middot; DataNext Team</p>
@@ -349,7 +302,163 @@
 
         <!--
             ═══════════════════════════════════════════════════════════════
-            INTERLUDE — CURRENTLY: side interests / what I'm thinking about
+            04 — CHAPTER II (previous) — HestaBit, 2023–Aug 2025
+            Kept id="war-story-i" (was labelled Chapter I chronologically).
+            ═══════════════════════════════════════════════════════════════
+        -->
+        <article class="war-story war-story--i" id="war-story-i">
+            <header class="title-card">
+                <div class="title-card__frame">
+                    <p class="title-card__era">2023 &mdash; August 2025</p>
+                    <p class="title-card__place">Noida, India</p>
+                    <p class="title-card__chapter">CHAPTER II</p>
+                    <h2 class="title-card__title">HESTABIT</h2>
+                    <p class="title-card__subtitle"><em>Signals from the Noise.</em></p>
+                    <p class="title-card__role">Associate Software Engineer (AI) &middot; AI Division</p>
+                    <blockquote class="title-card__quote">&ldquo;Every campaign begins the same way. Somebody hands you a radio and a terrain map that&rsquo;s already out of date.&rdquo;</blockquote>
+                    <p class="title-card__dedication">FOR THE JUNIOR ENGINEERS WHO GET HANDED PRODUCTION BEFORE THEY GET HANDED A BADGE.</p>
+                </div>
+            </header>
+
+            <div class="chapter-intro">
+                <p class="chapter-intro__lead">First company out of college. Started with zero industry experience; climbed fast and ended up the engineer the team called when no one else could get something done. Pivotal member of the AI unit by the end of the tour.</p>
+            </div>
+
+            <div class="missions">
+                <section class="mission">
+                    <div class="mission__marker">
+                        <span class="mission__num">01</span>
+                    </div>
+                    <div class="mission__body">
+                        <h3 class="mission__title">The Mayday Agent</h3>
+                        <ul class="mission__objectives">
+                            <li>Built an SMS-based AI sales agent automating qualification and scheduling end-to-end.</li>
+                            <li>Generated over <span class="t">17,000 qualified leads</span> for solar installation campaigns.</li>
+                            <li>Designed the dialog flow, retry logic, and escalation paths.</li>
+                        </ul>
+                        <div class="mission__stack">LLM &middot; FastAPI &middot; SMS Messaging &middot; Python</div>
+                    </div>
+                </section>
+
+                <section class="mission">
+                    <div class="mission__marker">
+                        <span class="mission__num">02</span>
+                    </div>
+                    <div class="mission__body">
+                        <h3 class="mission__title">Spin and Steel</h3>
+                        <ul class="mission__objectives">
+                            <li>Developed a proprietary computer-vision algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage.</li>
+                            <li>Achieved <span class="t">87% benchmark accuracy</span> against commercial systems.</li>
+                            <li>Ran on commodity GPU with <span class="t">CUDA</span>-accelerated inference.</li>
+                        </ul>
+                        <div class="mission__stack">OpenCV &middot; Ultralytics YOLO &middot; CUDA &middot; Python</div>
+                    </div>
+                </section>
+
+                <section class="mission">
+                    <div class="mission__marker">
+                        <span class="mission__num">03</span>
+                    </div>
+                    <div class="mission__body">
+                        <h3 class="mission__title">Through Noise and Signal</h3>
+                        <ul class="mission__objectives">
+                            <li>Led development of a production-grade <span class="t">multi-agent</span> AI platform for the AdTech domain: <span class="t">RAG</span>, SQL agents, ML forecasting, and multimodal interfaces.</li>
+                            <li>Designed modular <span class="t">LangGraph</span>-based orchestration for intent-driven routing and contextual execution.</li>
+                            <li>Deployed hybrid <span class="t">RAG</span> pipelines using semantic retrieval and reranking for business analytics workflows.</li>
+                        </ul>
+                        <div class="mission__stack">LangGraph &middot; RAG &middot; SQL Agents &middot; Python</div>
+                    </div>
+                </section>
+
+                <section class="mission">
+                    <div class="mission__marker">
+                        <span class="mission__num">04</span>
+                    </div>
+                    <div class="mission__body">
+                        <h3 class="mission__title">Models of the Market</h3>
+                        <ul class="mission__objectives">
+                            <li>Built ML forecasting models for ad metrics including CTR, conversion rate, and campaign spend optimization.</li>
+                            <li>Packaged inference behind <span class="t">FastAPI</span> endpoints for product integration.</li>
+                        </ul>
+                        <div class="mission__stack">Scikit-learn &middot; PyTorch &middot; FastAPI &middot; Python</div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="war-story__epilogue">
+                <p class="war-story__stamp">COMPLETED TOUR &middot; August 2025</p>
+                <p class="war-story__close">&mdash; End of Chapter II. &mdash;</p>
+            </footer>
+        </article>
+
+        <!--
+            ═══════════════════════════════════════════════════════════════
+            05 — PROLOGUE: "First Marks" (education / origin)
+            ═══════════════════════════════════════════════════════════════
+        -->
+        <article class="war-story war-story--prologue" id="prologue">
+            <header class="title-card">
+                <div class="title-card__frame">
+                    <p class="title-card__era">2019 &mdash; 2023</p>
+                    <p class="title-card__place">Dehradun, India</p>
+                    <h2 class="title-card__title">PROLOGUE</h2>
+                    <p class="title-card__subtitle"><em>First Marks.</em></p>
+                    <p class="title-card__role">B.Tech in Computer Science &middot; ML &amp; AI</p>
+                    <blockquote class="title-card__quote">&ldquo;Always been fascinated by machines, robots, and how humans work. That&rsquo;s what pulled me in.&rdquo;</blockquote>
+                    <p class="title-card__dedication">FOR THE TEACHERS WHO LET A CURIOUS STUDENT POKE AT STRANGE THINGS.</p>
+                </div>
+            </header>
+            <div class="story-body">
+                <p class="story-body__lead" data-typewriter>&mdash; Enrolled in Computer Science with a specialization in Machine Learning &amp; Artificial Intelligence. Graphic Era University, Dehradun. Graduated 2023 &mdash; CGPA <span class="t">8.34</span>.</p>
+                <p>Picked up the fundamentals the long way &mdash; Andrew Ng&rsquo;s courses and the other pioneers of the field &mdash; and spent the degree exploring a wide surface of ML and AI concepts. Not deep in any single one yet, but wide enough to recognise the shape of most problems when I saw them.</p>
+                <p class="story-body__sig">&mdash; End of Prologue. &mdash;</p>
+            </div>
+        </article>
+
+        <!--
+            ═══════════════════════════════════════════════════════════════
+            TEMPLATE FOR FUTURE CHAPTERS
+            When you start a new role, duplicate this block, give it a
+            fresh id, and add a matching picker tile near the top. Insert
+            the new chapter **above** the current Chapter I (most recent
+            first). Renumber chapter labels so current role is always I.
+            ═══════════════════════════════════════════════════════════════
+            <article class="war-story" id="war-story-iii">
+                <header class="title-card">
+                    <div class="title-card__frame">
+                        <p class="title-card__era">YEAR &mdash; YEAR</p>
+                        <p class="title-card__place">City &mdash; Country</p>
+                        <p class="title-card__chapter">CHAPTER I</p>
+                        <h2 class="title-card__title">COMPANY</h2>
+                        <p class="title-card__subtitle"><em>Tagline.</em></p>
+                        <p class="title-card__role">Role &middot; Team</p>
+                        <blockquote class="title-card__quote">"Epigraph."</blockquote>
+                        <p class="title-card__dedication">DEDICATION.</p>
+                    </div>
+                </header>
+                <div class="chapter-intro">
+                    <p class="chapter-intro__lead">One paragraph: what the role was, how it changed you.</p>
+                </div>
+                <div class="missions">
+                    <section class="mission">
+                        <div class="mission__marker"><span class="mission__num">01</span></div>
+                        <div class="mission__body">
+                            <h3 class="mission__title">Mission name</h3>
+                            <ul class="mission__objectives"><li>Outcome.</li></ul>
+                            <div class="mission__stack">Tech · Stack</div>
+                        </div>
+                    </section>
+                </div>
+                <footer class="war-story__epilogue">
+                    <p class="war-story__stamp">STATUS</p>
+                    <p class="war-story__close">— End of Chapter. —</p>
+                </footer>
+            </article>
+        -->
+
+        <!--
+            ═══════════════════════════════════════════════════════════════
+            06 — CURRENTLY: off-duty interests / what I'm thinking about
             ═══════════════════════════════════════════════════════════════
         -->
         <section class="currently" id="currently">
@@ -366,124 +475,11 @@
             </div>
         </section>
 
-        <!--
-            ═══════════════════════════════════════════════════════════════
-            TEMPLATE FOR FUTURE WAR STORIES
-            To add a new experience, copy this block, rename the id/class,
-            update content, and add a matching tile in .picker__grid above.
-            ═══════════════════════════════════════════════════════════════
-            <article class="war-story war-story--iii" id="war-story-iii">
-                <header class="title-card">
-                    <div class="title-card__frame">
-                        <p class="title-card__era">YEAR &mdash; YEAR</p>
-                        <p class="title-card__place">City &mdash; Theater Name</p>
-                        <p class="title-card__chapter">CHAPTER III</p>
-                        <h2 class="title-card__title">STORY NAME</h2>
-                        <p class="title-card__subtitle">Role &middot; Company, Unit</p>
-                        <blockquote class="title-card__quote">"Epigraph."</blockquote>
-                        <p class="title-card__dedication">THIS STORY IS DEDICATED TO …</p>
-                    </div>
-                </header>
-                <div class="missions">
-                    <section class="mission">
-                        <div class="mission__marker"><span class="mission__num">01</span><span class="mission__tag">MISSION</span></div>
-                        <div class="mission__body">
-                            <h3 class="mission__title">Mission name</h3>
-                            <p class="mission__setup">Setup.</p>
-                            <ul class="mission__objectives"><li>Outcome one.</li></ul>
-                            <div class="mission__stack">Tech &middot; Stack</div>
-                        </div>
-                    </section>
-                </div>
-                <footer class="war-story__epilogue">
-                    <p class="war-story__stamp">STATUS</p>
-                    <p class="war-story__close">— End of Chapter III. —</p>
-                </footer>
-            </article>
-
-            Also add a picker tile:
-            <a class="tile tile--story-iii" href="#war-story-iii">
-                <span class="tile__era">…</span>
-                <span class="tile__place">…</span>
-                <span class="tile__title">Chapter III</span>
-                <span class="tile__sub">…</span>
-                <span class="tile__status">…</span>
-            </a>
-        -->
-
-        <!--
-            ═══════════════════════════════════════════════════════════════
-            05 — THE CODEX — skills, framed as BF1 collectibles
-            ═══════════════════════════════════════════════════════════════
-        -->
-        <section class="codex" id="codex">
-            <header class="title-card title-card--small">
-                <div class="title-card__frame">
-                    <p class="title-card__era">REFERENCE</p>
-                    <p class="title-card__place">What I reach for first</p>
-                    <h2 class="title-card__title">SKILLS &amp; TOOLS</h2>
-                    <p class="title-card__subtitle">Languages, frameworks, infrastructure.</p>
-                </div>
-            </header>
-
-            <div class="codex__entries">
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">01</span>
-                        <h3 class="codex__entry-title">Languages</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>Python</span><span>SQL</span><span>C</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">02</span>
-                        <h3 class="codex__entry-title">AI &amp; Machine Learning</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>HuggingFace</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">03</span>
-                        <h3 class="codex__entry-title">GenAI Systems</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>RAG</span><span>Multi-Agent</span><span>LLM Evaluation</span><span>Semantic Layers</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">04</span>
-                        <h3 class="codex__entry-title">Databases</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>PostgreSQL</span><span>MySQL</span><span>MSSQL</span><span>MongoDB</span><span>Pinecone</span><span>Milvus</span><span>Weaviate</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">05</span>
-                        <h3 class="codex__entry-title">Development Tools</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>GitHub Copilot</span><span>Claude Code</span><span>OpenAI Codex</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">06</span>
-                        <h3 class="codex__entry-title">Backend &amp; Infrastructure</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>FastAPI</span><span>Docker</span><span>CUDA</span><span>Git</span></div>
-                </div>
-                <div class="codex__entry">
-                    <div class="codex__entry-head">
-                        <span class="codex__entry-n">07</span>
-                        <h3 class="codex__entry-title">Computer Vision</h3>
-                    </div>
-                    <div class="codex__entry-tags"><span>OpenCV</span><span>Ultralytics YOLO</span></div>
-                </div>
-            </div>
-        </section>
-
         <!-- The only easy day was yesterday. -->
 
         <!--
             ═══════════════════════════════════════════════════════════════
-            06 — COMMUNIQUÉ — contact
+            07 — CONTACT
             ═══════════════════════════════════════════════════════════════
         -->
         <section class="comms-section" id="communique">
