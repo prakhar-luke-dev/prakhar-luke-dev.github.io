@@ -1,0 +1,773 @@
+:root {
+    --space:        #0a0e17;
+    --space-deep:   #050810;
+    --bebop-yellow: #f4c430;
+    --bebop-gold:   #d9a400;
+    --rust:         #c73e3a;
+    --rust-deep:    #8b2520;
+    --cream:        #e8dcc4;
+    --cream-dim:    #c9bfa8;
+    --faded:        #7a6f5a;
+    --grid-line:    rgba(244, 196, 48, 0.08);
+
+    --fs-display: clamp(3rem, 12vw, 8rem);
+    --fs-title:   clamp(2rem, 6vw, 4.5rem);
+    --fs-lead:    clamp(1.1rem, 2vw, 1.4rem);
+    --fs-body:    clamp(1rem, 1.3vw, 1.05rem);
+
+    --max-content: 1100px;
+    --pad-x: clamp(1.25rem, 4vw, 3rem);
+
+    --ease-cine: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--space);
+    color: var(--cream);
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: var(--bebop-yellow); text-decoration: none; }
+
+/* ──────────────────────────────────────────────────────────────
+   BACKGROUND LAYERS — starfield, scanlines, vignette
+   ────────────────────────────────────────────────────────────── */
+
+#starfield {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -10;
+    background:
+        radial-gradient(ellipse at 20% 10%, rgba(199, 62, 58, 0.12), transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(244, 196, 48, 0.06), transparent 50%),
+        var(--space-deep);
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        transparent 4px
+    );
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+        transparent 45%,
+        rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   INTRO COUNTDOWN
+   ────────────────────────────────────────────────────────────── */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.intro.is-done {
+    pointer-events: none;
+    animation: introFade 700ms var(--ease-cine) forwards;
+}
+
+@keyframes introFade {
+    to { opacity: 0; visibility: hidden; }
+}
+
+.intro__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--bebop-yellow);
+}
+
+.intro__count,
+.intro__jam {
+    grid-area: 1 / 1;
+    opacity: 0;
+    letter-spacing: 0.08em;
+}
+
+.intro__count {
+    font-size: clamp(10rem, 30vw, 22rem);
+    line-height: 1;
+    color: var(--bebop-yellow);
+    text-shadow: 6px 6px 0 var(--rust);
+    animation: count 700ms var(--ease-cine) forwards;
+}
+
+.intro__count[data-n="3"] { animation-delay: 100ms; }
+.intro__count[data-n="2"] { animation-delay: 800ms; }
+.intro__count[data-n="1"] { animation-delay: 1500ms; }
+
+.intro__jam {
+    font-size: clamp(3rem, 11vw, 9rem);
+    color: var(--bebop-yellow);
+    text-shadow: 8px 8px 0 var(--rust);
+    animation: jam 900ms var(--ease-cine) forwards;
+    animation-delay: 2200ms;
+    white-space: nowrap;
+}
+
+@keyframes count {
+    0%   { opacity: 0; transform: scale(1.6); }
+    20%  { opacity: 1; transform: scale(1); }
+    80%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.7); }
+}
+
+@keyframes jam {
+    0%   { opacity: 0; transform: scale(0.5) rotate(-3deg); }
+    30%  { opacity: 1; transform: scale(1.1) rotate(-3deg); }
+    60%  { opacity: 1; transform: scale(1) rotate(-3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+.intro__skip {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: transparent;
+    border: 1px solid var(--cream-dim);
+    color: var(--cream-dim);
+    padding: 0.5rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.intro__skip:hover {
+    background: var(--bebop-yellow);
+    color: #000;
+    border-color: var(--bebop-yellow);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   JAZZ TOGGLE
+   ────────────────────────────────────────────────────────────── */
+
+.jazz-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 500;
+    background: var(--space);
+    border: 1px solid var(--bebop-yellow);
+    color: var(--bebop-yellow);
+    padding: 0.5rem 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 200ms ease;
+}
+
+.jazz-toggle:hover,
+.jazz-toggle[aria-pressed="true"] {
+    background: var(--bebop-yellow);
+    color: var(--space);
+}
+
+.jazz-toggle__glyph {
+    font-size: 1rem;
+}
+
+.jazz-toggle[aria-pressed="true"] .jazz-toggle__glyph {
+    animation: jazzPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes jazzPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION STRUCTURE
+   ────────────────────────────────────────────────────────────── */
+
+main { position: relative; z-index: 1; }
+
+.session {
+    min-height: 100vh;
+    padding: clamp(4rem, 10vh, 8rem) var(--pad-x);
+    max-width: var(--max-content);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.session + .session {
+    border-top: 1px dashed rgba(244, 196, 48, 0.12);
+}
+
+/* ───── Session title card (Bebop yellow card) ───── */
+
+.session__card {
+    background: var(--bebop-yellow);
+    color: #000;
+    padding: 1.25rem 1.75rem;
+    margin-bottom: 3rem;
+    max-width: 560px;
+    font-family: 'Bebas Neue', sans-serif;
+    transform: rotate(-1.2deg);
+    box-shadow:
+        8px 8px 0 var(--rust),
+        8px 8px 0 1px #000;
+    position: relative;
+    opacity: 0;
+    transform-origin: left center;
+    transition: opacity 600ms var(--ease-cine), transform 600ms var(--ease-cine);
+}
+
+.session__card.is-visible {
+    opacity: 1;
+    transform: rotate(-1.2deg) translateY(0);
+    animation: cardFlicker 0.6s steps(4, end);
+}
+
+@keyframes cardFlicker {
+    0%   { opacity: 0; }
+    30%  { opacity: 1; }
+    40%  { opacity: 0.3; }
+    60%  { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.card__meta {
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    color: var(--rust-deep);
+    font-weight: 700;
+}
+
+.card__title {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    margin-top: 0.25rem;
+    color: #000;
+}
+
+.card__rule {
+    height: 3px;
+    background: #000;
+    margin: 0.75rem 0 0.5rem;
+    width: 65%;
+}
+
+.card__sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--rust-deep);
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #01 — HERO
+   ────────────────────────────────────────────────────────────── */
+
+.session--hero { padding-top: clamp(2rem, 6vh, 4rem); }
+
+.hero {
+    margin-top: 2rem;
+}
+
+.hero__name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: var(--fs-display);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    text-shadow: 4px 4px 0 var(--rust-deep);
+    margin-bottom: 1.5rem;
+}
+
+.hero__role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    letter-spacing: 0.3em;
+    color: var(--bebop-yellow);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hero__tagline {
+    font-size: var(--fs-lead);
+    color: var(--cream-dim);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+}
+
+.hero__cta {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--bebop-yellow);
+    border: 1px solid var(--bebop-yellow);
+    padding: 0.85rem 1.5rem;
+    letter-spacing: 0.2em;
+    transition: all 200ms ease;
+    position: relative;
+}
+
+.hero__cta:hover {
+    background: var(--bebop-yellow);
+    color: #000;
+    transform: translateX(4px);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #02 — ABOUT
+   ────────────────────────────────────────────────────────────── */
+
+.about {
+    max-width: 720px;
+}
+
+.about p {
+    margin-bottom: 1.25rem;
+    color: var(--cream-dim);
+}
+
+.about__lead {
+    font-size: var(--fs-lead);
+    color: var(--cream) !important;
+    border-left: 3px solid var(--rust);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem !important;
+}
+
+.about strong {
+    color: var(--bebop-yellow);
+    font-weight: 400;
+}
+
+.about__sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--faded);
+    margin-top: 2rem !important;
+    font-size: 1.1rem;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #03 — EXPERIENCE (BOUNTIES)
+   ────────────────────────────────────────────────────────────── */
+
+.bounties {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.bounty {
+    background: rgba(10, 14, 23, 0.6);
+    border: 1px solid rgba(244, 196, 48, 0.18);
+    padding: 1.75rem;
+    position: relative;
+    backdrop-filter: blur(2px);
+}
+
+.bounty::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 24px; height: 24px;
+    border-top: 3px solid var(--bebop-yellow);
+    border-left: 3px solid var(--bebop-yellow);
+}
+
+.bounty::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 24px; height: 24px;
+    border-bottom: 3px solid var(--bebop-yellow);
+    border-right: 3px solid var(--bebop-yellow);
+}
+
+.bounty__header {
+    border-bottom: 1px dashed rgba(244, 196, 48, 0.2);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.bounty__stamp {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--rust);
+    border: 2px solid var(--rust);
+    padding: 0.25rem 0.6rem;
+    transform: rotate(-2deg);
+    margin-bottom: 0.75rem;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+}
+
+.bounty__stamp--closed {
+    color: var(--faded);
+    border-color: var(--faded);
+    opacity: 0.7;
+}
+
+.bounty__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: 0.04em;
+    color: var(--bebop-yellow);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+}
+
+.bounty__role {
+    color: var(--cream);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.bounty__when {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--faded);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+}
+
+.bounty__log {
+    list-style: none;
+    padding: 0;
+}
+
+.bounty__log li {
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--cream-dim);
+    position: relative;
+    font-size: 0.97rem;
+}
+
+.bounty__log li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #04 — PROJECTS
+   ────────────────────────────────────────────────────────────── */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.project {
+    background: rgba(10, 14, 23, 0.7);
+    border: 1px solid rgba(232, 220, 196, 0.12);
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    transition: border-color 250ms ease, transform 250ms ease;
+}
+
+.project:hover {
+    border-color: var(--bebop-yellow);
+    transform: translateY(-4px);
+}
+
+.project__sig {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--rust);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.75rem;
+}
+
+.project__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.75rem;
+    letter-spacing: 0.03em;
+    color: var(--bebop-yellow);
+    margin-bottom: 0.75rem;
+    line-height: 1.05;
+}
+
+.project__body {
+    color: var(--cream-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+}
+
+.project__stack {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--faded);
+    letter-spacing: 0.08em;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(244, 196, 48, 0.15);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #05 — ARSENAL
+   ────────────────────────────────────────────────────────────── */
+
+.arsenal {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.arsenal__row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed rgba(244, 196, 48, 0.12);
+}
+
+.arsenal__row:last-child { border-bottom: none; }
+
+.arsenal__label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    padding-top: 0.35rem;
+}
+
+.arsenal__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.arsenal__chips span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--cream);
+    background: rgba(244, 196, 48, 0.05);
+    border: 1px solid rgba(244, 196, 48, 0.25);
+    padding: 0.35rem 0.7rem;
+    letter-spacing: 0.03em;
+    transition: all 200ms ease;
+}
+
+.arsenal__chips span:hover {
+    background: var(--bebop-yellow);
+    color: #000;
+    border-color: var(--bebop-yellow);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SESSION #06 — CONTACT / OUTRO
+   ────────────────────────────────────────────────────────────── */
+
+.contact {
+    max-width: 720px;
+    margin-bottom: 5rem;
+}
+
+.contact__lead {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    line-height: 1.1;
+}
+
+.contact__links {
+    list-style: none;
+}
+
+.contact__links li {
+    border-bottom: 1px dashed rgba(244, 196, 48, 0.15);
+}
+
+.contact__links a {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    transition: all 200ms ease;
+    align-items: baseline;
+}
+
+.contact__links a:hover {
+    color: var(--bebop-yellow);
+    padding-left: 0.5rem;
+}
+
+.contact__links a:hover .link__key { color: var(--rust); }
+
+.link__key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--faded);
+    transition: color 200ms ease;
+}
+
+.link__val {
+    color: var(--cream);
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+/* ───── "See you space cowboy..." outro ───── */
+
+.outro {
+    margin-top: 3rem;
+    text-align: center;
+    padding: 4rem 0 2rem;
+}
+
+.outro__text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transition: opacity 3s ease-in-out;
+}
+
+.outro__text.is-visible { opacity: 1; }
+
+.outro__cowboy {
+    color: var(--bebop-yellow);
+    font-style: italic;
+}
+
+.outro__dots {
+    display: inline-block;
+    animation: dots 2s steps(1, end) infinite;
+}
+
+@keyframes dots {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+   ────────────────────────────────────────────────────────────── */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms var(--ease-cine), transform 700ms var(--ease-cine);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .arsenal__row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    .arsenal__label { padding-top: 0; }
+
+    .contact__links a {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .jazz-toggle {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.7rem;
+    }
+
+    .session__card {
+        transform: rotate(-1deg);
+        padding: 1rem 1.25rem;
+    }
+
+    .hero__name {
+        text-shadow: 3px 3px 0 var(--rust-deep);
+    }
+
+    .intro__skip {
+        bottom: 1.25rem;
+        right: 1.25rem;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REDUCED MOTION
+   ────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .intro { display: none; }
+    .session__card { opacity: 1; }
+    .reveal { opacity: 1; transform: none; }
+    .outro__text { opacity: 1; }
+    .scanlines { display: none; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SELECTION
+   ────────────────────────────────────────────────────────────── */
+
+::selection {
+    background: var(--bebop-yellow);
+    color: var(--space);
+}

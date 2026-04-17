@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakhar Bhandari — AI Systems Engineer</title>
+    <meta name="description" content="AI Systems Engineer specializing in deterministic GenAI workflows, semantic data abstraction, and multi-agent architectures. A space cowboy in the data frontier.">
+    <meta name="theme-color" content="#0a0e17">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prakhar Bhandari — AI Systems Engineer">
+    <meta property="og:description" content="Deterministic GenAI. Multi-agent architectures. Semantic abstraction. See you, space cowboy.">
+    <meta property="og:url" content="https://prakhar-luke-dev.github.io">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="intro" class="intro" role="dialog" aria-label="Intro sequence">
+        <div class="intro__stage">
+            <span class="intro__count" data-n="3">3</span>
+            <span class="intro__count" data-n="2">2</span>
+            <span class="intro__count" data-n="1">1</span>
+            <span class="intro__jam">LIFTOFF</span>
+        </div>
+        <button class="intro__skip" type="button" aria-label="Skip intro">SKIP &#9656;</button>
+    </div>
+
+    <button id="jazz-toggle" class="jazz-toggle" type="button" aria-label="Toggle radio" aria-pressed="false" hidden>
+        <span class="jazz-toggle__glyph" aria-hidden="true">&#9835;</span>
+        <span class="jazz-toggle__label">RADIO</span>
+    </button>
+    <audio id="jazz-audio" src="assets/audio/jam.mp3" loop preload="none"></audio>
+
+    <main>
+
+        <section class="session session--hero" id="session-01">
+            <div class="session__card">
+                <div class="card__meta">01 / INTRO</div>
+                <div class="card__title">HELLO, STRANGER</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">the story of a man</div>
+            </div>
+            <div class="hero">
+                <h1 class="hero__name">PRAKHAR<br>BHANDARI</h1>
+                <p class="hero__role">&#9671; AI SYSTEMS ENGINEER &#9671;</p>
+                <p class="hero__tagline">Deterministic GenAI &middot; Multi-Agent Systems &middot; Semantic Abstraction</p>
+                <a class="hero__cta" href="#session-02">[ BEGIN TRANSMISSION ]</a>
+            </div>
+        </section>
+
+        <section class="session" id="session-02">
+            <div class="session__card">
+                <div class="card__meta">02 / ABOUT</div>
+                <div class="card__title">WHO I AM</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">a short dossier</div>
+            </div>
+            <div class="about">
+                <p class="about__lead" data-typewriter>A bounty hunter chasing clean queries across a lawless data frontier &mdash; I build AI systems where symbolic logic and LLMs split the work instead of fighting for it.</p>
+                <p>I specialize in <strong>deterministic GenAI workflows</strong>: compiler-driven query systems, YAML-native semantic layers, multi-agent architectures. My current work at <strong>BusinessNext</strong> pushes a rule-based compiler that turns structured intent into validated SQL and NoSQL &mdash; no hallucinated queries, no unsafe plans, just LLMs doing what they're actually good at: understanding what you meant.</p>
+                <p>Previously at <strong>HestaBit</strong> I led a production multi-agent AdTech platform (RAG, forecasting, multimodal), built a golf-ball spin estimator from infrared high-FPS footage, and shipped an SMS sales agent that generated over 17,000 qualified solar leads.</p>
+                <p class="about__sig">&mdash; P.B., somewhere between Ganymede and production.</p>
+            </div>
+        </section>
+
+        <section class="session" id="session-03">
+            <div class="session__card">
+                <div class="card__meta">03 / EXPERIENCE</div>
+                <div class="card__title">WHERE I&rsquo;VE RIDDEN</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">bounties worked</div>
+            </div>
+            <div class="bounties">
+                <article class="bounty">
+                    <header class="bounty__header">
+                        <div class="bounty__stamp">ACTIVE BOUNTY</div>
+                        <h3 class="bounty__title">BusinessNext</h3>
+                        <p class="bounty__role">AI Systems Engineer &mdash; DataNext Team</p>
+                        <p class="bounty__when">Aug 2025 &mdash; Present</p>
+                    </header>
+                    <ul class="bounty__log">
+                        <li>Architecting a YAML-driven semantic abstraction layer enabling business-level querying over MSSQL, PostgreSQL, and MongoDB.</li>
+                        <li>Designed and implemented a deterministic query compiler converting structured user intent into validated SQL/NoSQL execution plans without relying on LLM-based query generation.</li>
+                        <li>Built hybrid AI workflow using LLMs strictly for intent extraction and semantic mapping, enforcing rule-based compilation for correctness, safety, and consistency.</li>
+                        <li>Implemented schema validation, guardrails, and execution checks to eliminate hallucinated or unsafe queries.</li>
+                        <li>Developed LLM observability and evaluation pipelines to monitor intent accuracy, system reliability, and query correctness.</li>
+                        <li>Contributing to AI platform architecture and roadmap discussions following leadership transition; actively involved in senior-level technical planning.</li>
+                    </ul>
+                </article>
+
+                <article class="bounty">
+                    <header class="bounty__header">
+                        <div class="bounty__stamp bounty__stamp--closed">CLOSED BOUNTY</div>
+                        <h3 class="bounty__title">HestaBit</h3>
+                        <p class="bounty__role">Associate Software Engineer (AI)</p>
+                        <p class="bounty__when">2023 &mdash; Aug 2025</p>
+                    </header>
+                    <ul class="bounty__log">
+                        <li>Led development of a production-grade multi-agent AI platform for the AdTech domain integrating RAG, SQL agents, ML forecasting, and multimodal interfaces.</li>
+                        <li>Designed modular LangGraph-based orchestration enabling intent-driven agent routing and contextual execution.</li>
+                        <li>Deployed hybrid RAG pipelines using semantic retrieval and reranking to support business analytics workflows.</li>
+                        <li>Built ML forecasting models for ad metrics including CTR, conversion rate, and campaign spend optimization.</li>
+                        <li>Developed a proprietary golf simulator algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage; achieved 87% benchmark accuracy against commercial systems.</li>
+                        <li>Engineered an SMS-based AI sales agent automating qualification and scheduling, generating over 17,000 qualified leads for solar installation campaigns.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="session" id="session-04">
+            <div class="session__card">
+                <div class="card__meta">04 / PROJECTS</div>
+                <div class="card__title">SELECTED WORK</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">pick a case file</div>
+            </div>
+            <div class="projects">
+                <article class="project">
+                    <div class="project__sig">#01</div>
+                    <h3 class="project__title">YAML Semantic Compiler</h3>
+                    <p class="project__body">A deterministic query compiler that turns business intent into validated SQL / NoSQL plans across MSSQL, PostgreSQL, and MongoDB. LLMs are locked into intent extraction; compilation, validation, and guardrails are rule-based. No hallucinated queries reach production.</p>
+                    <div class="project__stack">YAML &middot; Python &middot; MSSQL &middot; PostgreSQL &middot; MongoDB &middot; LLM</div>
+                </article>
+                <article class="project">
+                    <div class="project__sig">#02</div>
+                    <h3 class="project__title">Multi-Agent AdTech Platform</h3>
+                    <p class="project__body">Production platform integrating RAG, SQL agents, ML forecasting, and multimodal interfaces. LangGraph orchestration handled intent-driven routing and contextual execution for business analytics workloads at scale.</p>
+                    <div class="project__stack">LangGraph &middot; RAG &middot; SQL Agents &middot; ML Forecasting &middot; Python</div>
+                </article>
+                <article class="project">
+                    <div class="project__sig">#03</div>
+                    <h3 class="project__title">Golf Simulator CV</h3>
+                    <p class="project__body">Proprietary computer-vision algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage of a golf ball in flight. Achieved 87% benchmark accuracy against commercial launch monitors.</p>
+                    <div class="project__stack">OpenCV &middot; YOLO &middot; CUDA &middot; Python</div>
+                </article>
+                <article class="project">
+                    <div class="project__sig">#04</div>
+                    <h3 class="project__title">SMS Sales Agent</h3>
+                    <p class="project__body">An SMS-based AI sales agent that automated lead qualification and scheduling end-to-end. Generated over 17,000 qualified leads for solar installation campaigns.</p>
+                    <div class="project__stack">LLM &middot; FastAPI &middot; Messaging &middot; Python</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="session" id="session-05">
+            <div class="session__card">
+                <div class="card__meta">05 / SKILLS</div>
+                <div class="card__title">THE TOOLKIT</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">what&rsquo;s on the holster</div>
+            </div>
+            <div class="arsenal">
+                <div class="arsenal__row">
+                    <div class="arsenal__label">LANGUAGES</div>
+                    <div class="arsenal__chips"><span>Python</span><span>SQL</span><span>C</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">AI &amp; ML</div>
+                    <div class="arsenal__chips"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>HuggingFace</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">GENAI SYSTEMS</div>
+                    <div class="arsenal__chips"><span>RAG</span><span>Multi-Agent</span><span>LLM Evaluation</span><span>Semantic Layers</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">DATABASES</div>
+                    <div class="arsenal__chips"><span>PostgreSQL</span><span>MySQL</span><span>MSSQL</span><span>MongoDB</span><span>Pinecone</span><span>Milvus</span><span>Weaviate</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">AI DEV TOOLS</div>
+                    <div class="arsenal__chips"><span>GitHub Copilot</span><span>Claude Code</span><span>OpenAI Codex</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">INFRA &amp; BACKEND</div>
+                    <div class="arsenal__chips"><span>FastAPI</span><span>Docker</span><span>CUDA</span><span>Git</span></div>
+                </div>
+                <div class="arsenal__row">
+                    <div class="arsenal__label">COMPUTER VISION</div>
+                    <div class="arsenal__chips"><span>OpenCV</span><span>Ultralytics YOLO</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="session session--outro" id="session-06">
+            <div class="session__card">
+                <div class="card__meta">06 / CONTACT</div>
+                <div class="card__title">GET IN TOUCH</div>
+                <div class="card__rule"></div>
+                <div class="card__sub">signals across the frontier</div>
+            </div>
+            <div class="contact">
+                <p class="contact__lead">Got a bounty worth chasing?</p>
+                <ul class="contact__links">
+                    <li><a href="mailto:prakhar.luke@gmail.com"><span class="link__key">EMAIL</span><span class="link__val">prakhar.luke@gmail.com</span></a></li>
+                    <li><a href="tel:+918077613315"><span class="link__key">PHONE</span><span class="link__val">+91 80776 13315</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/prakhar-bhandari-luke" target="_blank" rel="noopener"><span class="link__key">LINKEDIN</span><span class="link__val">/in/prakhar-bhandari-luke</span></a></li>
+                    <li><a href="https://github.com/prakhar-luke-dev" target="_blank" rel="noopener"><span class="link__key">GITHUB</span><span class="link__val">/prakhar-luke-dev</span></a></li>
+                    <li><a href="./resume/Prakhar_resume_feb26.pdf" target="_blank"><span class="link__key">R&Eacute;SUM&Eacute;</span><span class="link__val">Prakhar_resume_feb26.pdf</span></a></li>
+                </ul>
+            </div>
+            <!-- You're gonna carry that weight. -->
+            <div class="outro">
+                <p class="outro__text"><em>See you</em> <span class="outro__cowboy">space cowboy</span><span class="outro__dots">&hellip;</span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
