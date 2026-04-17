@@ -1,18 +1,28 @@
-# prakhar-luke-dev.github.io
+# prakhar-luke-dev.github.io — `battlefield1` branch
 
-Personal portfolio for **Prakhar Bhandari** — AI Systems Engineer.
-Cowboy Bebop themed, single-page, zero-build. GitHub Pages serves the static files directly.
+Alternate portfolio theme for **Prakhar Bhandari** — AI Systems Engineer.
+Styled after Battlefield 1 "War Stories": muddy, smoke-and-embers, stencil typography, cinematic chapter intros. Single-page, zero-build.
 
-**Live**: https://prakhar-luke-dev.github.io
+**Live (when this branch is published)**: https://prakhar-luke-dev.github.io
+
+## Branches
+
+- `main` — Cowboy Bebop theme (currently published)
+- `battlefield1` — this theme; switch Pages source to make it live
+
+To switch: repo Settings → Pages → Branch → `battlefield1` → Save.
 
 ## Structure
 
 ```
-index.html     — single-page scroll, six "sessions"
-styles.css     — palette, typography, title cards, bounty cards
-script.js      — starfield, intro countdown, scroll reveals, jazz toggle
-assets/        — favicon, optional jam.mp3 (royalty-free jazz loop)
-resume/        — résumé PDF, linked from the Contact section
+index.html     — six dossiers: Operator, Diary, Deployments, Honors, Loadout, Communiqué
+styles.css     — BF1 palette, stencil type, dog tags, medals, condition bars
+script.js      — ember canvas, intro loader, parallax tank, screen shake, radio toggle
+assets/
+├── images/hero-tank.jpg   — Mark I tank in smoke (local copy of user's f17.jpg)
+├── favicon.svg
+└── audio/ambience.mp3     — (optional, user-supplied royalty-free WWI ambience)
+resume/        — résumé PDF, linked from Communiqué
 ```
 
 ## Local preview
@@ -22,12 +32,13 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploy
+## Notes on imagery
 
-Push to `main`. GitHub Pages serves the repo root automatically because the repo name matches `<username>.github.io`.
+The hero tank image is the local `f17.jpg` supplied by the repo owner. For a strictly license-clean alternative, swap in a Wikimedia Commons public-domain photo of a British Mark I tank (Battle of Flers–Courcelette, 1916).
 
 ## Easter eggs
 
-- Type `jazz`, `bebop`, or `bang` anywhere on the page to replay the intro.
-- Open DevTools console for a parting message.
-- Other nods are hidden in plain sight for the fans.
+- Type `rendezook` anywhere on the page — watch the tank.
+- Type `dossier` or `again` to replay the intro loader.
+- DevTools console quotes a BF1 mission line on load.
+- Other references are hidden in plain sight for fans of the game.

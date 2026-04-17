@@ -3,215 +3,390 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prakhar Bhandari — AI Systems Engineer</title>
-    <meta name="description" content="AI Systems Engineer specializing in deterministic GenAI workflows, semantic data abstraction, and multi-agent architectures. A space cowboy in the data frontier.">
-    <meta name="theme-color" content="#0a0e17">
+    <title>Prakhar Bhandari &mdash; Dossier</title>
+    <meta name="description" content="Operator dossier for Prakhar Bhandari, AI Systems Engineer. A field report from the data frontier, styled after Battlefield 1 War Stories.">
+    <meta name="theme-color" content="#14110f">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Prakhar Bhandari — AI Systems Engineer">
-    <meta property="og:description" content="Deterministic GenAI. Multi-agent architectures. Semantic abstraction. See you, space cowboy.">
+    <meta property="og:title" content="Prakhar Bhandari &mdash; Operator Dossier">
+    <meta property="og:description" content="You are not expected to survive.">
     <meta property="og:url" content="https://prakhar-luke-dev.github.io">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@400;700;900&family=Courier+Prime:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <canvas id="starfield" aria-hidden="true"></canvas>
-    <div class="scanlines" aria-hidden="true"></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="smoke smoke--a" aria-hidden="true"></div>
+    <div class="smoke smoke--b" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
 
-    <div id="intro" class="intro" role="dialog" aria-label="Intro sequence">
+    <div class="cine-bars" aria-hidden="true">
+        <div class="cine-bar cine-bar--top"></div>
+        <div class="cine-bar cine-bar--bot"></div>
+    </div>
+
+    <div id="intro" class="intro" role="dialog" aria-label="Dossier loading">
         <div class="intro__stage">
-            <span class="intro__count" data-n="3">3</span>
-            <span class="intro__count" data-n="2">2</span>
-            <span class="intro__count" data-n="1">1</span>
-            <span class="intro__jam">LIFTOFF</span>
+            <p class="intro__line intro__line--1">YOU ARE NOT EXPECTED TO SURVIVE.</p>
+            <p class="intro__line intro__line--2">DOSSIER INBOUND &mdash; 2026</p>
+            <div class="intro__progress">
+                <div class="intro__progress-label">
+                    <span>DECRYPTING FIELD REPORT</span>
+                    <span class="intro__progress-pct">00%</span>
+                </div>
+                <div class="intro__progress-track">
+                    <div class="intro__progress-fill"></div>
+                </div>
+            </div>
         </div>
         <button class="intro__skip" type="button" aria-label="Skip intro">SKIP &#9656;</button>
     </div>
 
-    <button id="jazz-toggle" class="jazz-toggle" type="button" aria-label="Toggle radio" aria-pressed="false" hidden>
-        <span class="jazz-toggle__glyph" aria-hidden="true">&#9835;</span>
-        <span class="jazz-toggle__label">RADIO</span>
+    <button id="radio-toggle" class="radio-toggle" type="button" aria-label="Toggle ambient radio" aria-pressed="false" hidden>
+        <span class="radio-toggle__led" aria-hidden="true"></span>
+        <span class="radio-toggle__label">AMBIENT</span>
     </button>
-    <audio id="jazz-audio" src="assets/audio/jam.mp3" loop preload="none"></audio>
+    <audio id="radio-audio" src="assets/audio/ambience.mp3" loop preload="none"></audio>
 
     <main>
 
-        <section class="session session--hero" id="session-01">
-            <div class="session__card">
-                <div class="card__meta">01 / INTRO</div>
-                <div class="card__title">HELLO, STRANGER</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">the story of a man</div>
+        <section class="dossier dossier--hero" id="dossier-01">
+            <div class="hero-bg" style="background-image:url('assets/images/hero-tank.jpg')" aria-hidden="true"></div>
+            <div class="hero-bg__shade" aria-hidden="true"></div>
+
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;01</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">NOIDA &middot; 2026</span>
+                </div>
+                <h1 class="chapter__title">THE OPERATOR</h1>
+                <p class="chapter__epigraph">&ldquo;You are not expected to survive.&rdquo;</p>
             </div>
-            <div class="hero">
-                <h1 class="hero__name">PRAKHAR<br>BHANDARI</h1>
-                <p class="hero__role">&#9671; AI SYSTEMS ENGINEER &#9671;</p>
-                <p class="hero__tagline">Deterministic GenAI &middot; Multi-Agent Systems &middot; Semantic Abstraction</p>
-                <a class="hero__cta" href="#session-02">[ BEGIN TRANSMISSION ]</a>
+
+            <div class="dogtag" id="dogtag">
+                <div class="dogtag__chain" aria-hidden="true"></div>
+                <div class="dogtag__plate dogtag__plate--a">
+                    <span class="dogtag__label">CALLSIGN</span>
+                    <span class="dogtag__value">BHANDARI, P.</span>
+                    <span class="dogtag__label">SERIAL</span>
+                    <span class="dogtag__value">AI&ndash;2023&ndash;LUKE</span>
+                </div>
+                <div class="dogtag__plate dogtag__plate--b">
+                    <span class="dogtag__label">SPECIALTY</span>
+                    <span class="dogtag__value">AI SYSTEMS ENGINEER</span>
+                    <span class="dogtag__label">UNIT</span>
+                    <span class="dogtag__value">DATANEXT COY &middot; BUSINESSNEXT</span>
+                </div>
+            </div>
+
+            <a class="hero__cta" href="#dossier-02">
+                <span class="hero__cta-bracket">[</span>
+                <span class="hero__cta-text">ADVANCE</span>
+                <span class="hero__cta-bracket">]</span>
+            </a>
+        </section>
+
+        <section class="dossier" id="dossier-02">
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;02</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">SOLDIER&rsquo;S DIARY</span>
+                </div>
+                <h2 class="chapter__title">FIELD NOTES</h2>
+                <p class="chapter__epigraph">&ldquo;They said the machines could not think. We proved them half-wrong.&rdquo;</p>
+            </div>
+
+            <div class="diary">
+                <p class="diary__lead" data-typewriter>&mdash; I am a bounty hunter chasing clean queries across a lawless data frontier, conscripted to build AI systems where symbolic logic and language models split the work instead of fighting for it.</p>
+                <p>At <strong>BusinessNext</strong> I hold the line for a rule-based query compiler that turns structured intent into validated SQL and NoSQL. The compiler is the trench; the LLMs are scouts. They report what the user meant &mdash; deterministic code decides what gets executed. No hallucinated queries reach production. No officer signs off on unsafe plans.</p>
+                <p>Prior tour at <strong>HestaBit</strong>: led a multi-agent AdTech platform (RAG, forecasting, multimodal), built a spin-axis estimator from infrared high-FPS footage of a golf ball in flight, and shipped an SMS sales agent that generated over <strong>17,000 qualified leads</strong> for solar installation campaigns.</p>
+                <p class="diary__sig">&mdash; P.B., between deployments. Entry dated 17 April, year 2026.</p>
             </div>
         </section>
 
-        <section class="session" id="session-02">
-            <div class="session__card">
-                <div class="card__meta">02 / ABOUT</div>
-                <div class="card__title">WHO I AM</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">a short dossier</div>
+        <section class="dossier" id="dossier-03">
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;03</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">DEPLOYMENTS</span>
+                </div>
+                <h2 class="chapter__title">WHERE I SERVED</h2>
+                <p class="chapter__epigraph">&ldquo;After-action reports. Redacted where necessary.&rdquo;</p>
             </div>
-            <div class="about">
-                <p class="about__lead" data-typewriter>A bounty hunter chasing clean queries across a lawless data frontier &mdash; I build AI systems where symbolic logic and LLMs split the work instead of fighting for it.</p>
-                <p>I specialize in <strong>deterministic GenAI workflows</strong>: compiler-driven query systems, YAML-native semantic layers, multi-agent architectures. My current work at <strong>BusinessNext</strong> pushes a rule-based compiler that turns structured intent into validated SQL and NoSQL &mdash; no hallucinated queries, no unsafe plans, just LLMs doing what they're actually good at: understanding what you meant.</p>
-                <p>Previously at <strong>HestaBit</strong> I led a production multi-agent AdTech platform (RAG, forecasting, multimodal), built a golf-ball spin estimator from infrared high-FPS footage, and shipped an SMS sales agent that generated over 17,000 qualified solar leads.</p>
-                <p class="about__sig">&mdash; P.B., somewhere between Ganymede and production.</p>
-            </div>
-        </section>
 
-        <section class="session" id="session-03">
-            <div class="session__card">
-                <div class="card__meta">03 / EXPERIENCE</div>
-                <div class="card__title">WHERE I&rsquo;VE RIDDEN</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">bounties worked</div>
-            </div>
-            <div class="bounties">
-                <article class="bounty">
-                    <header class="bounty__header">
-                        <div class="bounty__stamp">ACTIVE BOUNTY</div>
-                        <h3 class="bounty__title">BusinessNext</h3>
-                        <p class="bounty__role">AI Systems Engineer &mdash; DataNext Team</p>
-                        <p class="bounty__when">Aug 2025 &mdash; Present</p>
+            <div class="deployments">
+                <article class="deployment">
+                    <header class="deployment__header">
+                        <div class="deployment__stamp">ACTIVE DEPLOYMENT</div>
+                        <h3 class="deployment__title">BUSINESSNEXT</h3>
+                        <dl class="deployment__meta">
+                            <div><dt>ROLE</dt><dd>AI Systems Engineer</dd></div>
+                            <div><dt>COY</dt><dd>DataNext</dd></div>
+                            <div><dt>THEATER</dt><dd>Noida, IN</dd></div>
+                            <div><dt>FROM</dt><dd>Aug 2025 &mdash; Present</dd></div>
+                        </dl>
                     </header>
-                    <ul class="bounty__log">
-                        <li>Architecting a YAML-driven semantic abstraction layer enabling business-level querying over MSSQL, PostgreSQL, and MongoDB.</li>
-                        <li>Designed and implemented a deterministic query compiler converting structured user intent into validated SQL/NoSQL execution plans without relying on LLM-based query generation.</li>
-                        <li>Built hybrid AI workflow using LLMs strictly for intent extraction and semantic mapping, enforcing rule-based compilation for correctness, safety, and consistency.</li>
+                    <ul class="deployment__log">
+                        <li>Architecting a YAML-driven semantic abstraction layer enabling business-level querying across MSSQL, PostgreSQL, and MongoDB.</li>
+                        <li>Designed and implemented a deterministic query compiler converting structured user intent into validated SQL/NoSQL execution plans &mdash; without LLM-based query generation.</li>
+                        <li>Built hybrid AI workflow using LLMs strictly for intent extraction and semantic mapping; rule-based compilation enforces correctness, safety, and consistency.</li>
                         <li>Implemented schema validation, guardrails, and execution checks to eliminate hallucinated or unsafe queries.</li>
                         <li>Developed LLM observability and evaluation pipelines to monitor intent accuracy, system reliability, and query correctness.</li>
-                        <li>Contributing to AI platform architecture and roadmap discussions following leadership transition; actively involved in senior-level technical planning.</li>
+                        <li>Contributing to AI platform architecture and roadmap discussions following leadership transition; active in senior-level technical planning.</li>
                     </ul>
                 </article>
 
-                <article class="bounty">
-                    <header class="bounty__header">
-                        <div class="bounty__stamp bounty__stamp--closed">CLOSED BOUNTY</div>
-                        <h3 class="bounty__title">HestaBit</h3>
-                        <p class="bounty__role">Associate Software Engineer (AI)</p>
-                        <p class="bounty__when">2023 &mdash; Aug 2025</p>
+                <article class="deployment">
+                    <header class="deployment__header">
+                        <div class="deployment__stamp deployment__stamp--closed">COMPLETED TOUR</div>
+                        <h3 class="deployment__title">HESTABIT</h3>
+                        <dl class="deployment__meta">
+                            <div><dt>ROLE</dt><dd>Associate Software Engineer (AI)</dd></div>
+                            <div><dt>COY</dt><dd>Tactical AI Division</dd></div>
+                            <div><dt>THEATER</dt><dd>Noida, IN</dd></div>
+                            <div><dt>TOUR</dt><dd>2023 &mdash; Aug 2025</dd></div>
+                        </dl>
                     </header>
-                    <ul class="bounty__log">
+                    <ul class="deployment__log">
                         <li>Led development of a production-grade multi-agent AI platform for the AdTech domain integrating RAG, SQL agents, ML forecasting, and multimodal interfaces.</li>
                         <li>Designed modular LangGraph-based orchestration enabling intent-driven agent routing and contextual execution.</li>
                         <li>Deployed hybrid RAG pipelines using semantic retrieval and reranking to support business analytics workflows.</li>
                         <li>Built ML forecasting models for ad metrics including CTR, conversion rate, and campaign spend optimization.</li>
                         <li>Developed a proprietary golf simulator algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage; achieved 87% benchmark accuracy against commercial systems.</li>
-                        <li>Engineered an SMS-based AI sales agent automating qualification and scheduling, generating over 17,000 qualified leads for solar installation campaigns.</li>
+                        <li>Engineered an SMS-based AI sales agent automating qualification and scheduling; generated over 17,000 qualified leads for solar installation campaigns.</li>
                     </ul>
                 </article>
             </div>
         </section>
 
-        <section class="session" id="session-04">
-            <div class="session__card">
-                <div class="card__meta">04 / PROJECTS</div>
-                <div class="card__title">SELECTED WORK</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">pick a case file</div>
+        <section class="dossier" id="dossier-04">
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;04</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">BATTLE HONORS</span>
+                </div>
+                <h2 class="chapter__title">CITATIONS</h2>
+                <p class="chapter__epigraph">&ldquo;For meritorious service in the face of ambiguity.&rdquo;</p>
             </div>
-            <div class="projects">
-                <article class="project">
-                    <div class="project__sig">#01</div>
-                    <h3 class="project__title">YAML Semantic Compiler</h3>
-                    <p class="project__body">A deterministic query compiler that turns business intent into validated SQL / NoSQL plans across MSSQL, PostgreSQL, and MongoDB. LLMs are locked into intent extraction; compilation, validation, and guardrails are rule-based. No hallucinated queries reach production.</p>
-                    <div class="project__stack">YAML &middot; Python &middot; MSSQL &middot; PostgreSQL &middot; MongoDB &middot; LLM</div>
+
+            <div class="honors">
+                <article class="honor">
+                    <svg class="honor__medal" viewBox="0 0 60 80" aria-hidden="true">
+                        <path d="M30 50 L20 78 L30 72 L40 78 Z" fill="#7a2020"/>
+                        <path d="M30 50 L22 76 L30 70 L38 76 Z" fill="#a02828"/>
+                        <circle cx="30" cy="30" r="22" fill="none" stroke="#c9b87a" stroke-width="2"/>
+                        <circle cx="30" cy="30" r="18" fill="#2b2720" stroke="#c9b87a" stroke-width="1"/>
+                        <text x="30" y="35" text-anchor="middle" font-family="'Big Shoulders Stencil', sans-serif" font-weight="900" font-size="16" fill="#e8731a">I</text>
+                    </svg>
+                    <div class="honor__body">
+                        <div class="honor__rank">FIRST CLASS</div>
+                        <h3 class="honor__title">YAML Semantic Compiler</h3>
+                        <p class="honor__citation">For the design and implementation of a deterministic query compiler converting structured intent into validated SQL/NoSQL execution plans across MSSQL, PostgreSQL, and MongoDB &mdash; keeping language models out of the line of fire.</p>
+                        <div class="honor__stack">YAML &middot; Python &middot; MSSQL &middot; PostgreSQL &middot; MongoDB</div>
+                        <div class="honor__decoration">DEPLOYED &middot; PRODUCTION</div>
+                    </div>
                 </article>
-                <article class="project">
-                    <div class="project__sig">#02</div>
-                    <h3 class="project__title">Multi-Agent AdTech Platform</h3>
-                    <p class="project__body">Production platform integrating RAG, SQL agents, ML forecasting, and multimodal interfaces. LangGraph orchestration handled intent-driven routing and contextual execution for business analytics workloads at scale.</p>
-                    <div class="project__stack">LangGraph &middot; RAG &middot; SQL Agents &middot; ML Forecasting &middot; Python</div>
+
+                <article class="honor">
+                    <svg class="honor__medal" viewBox="0 0 60 80" aria-hidden="true">
+                        <path d="M30 50 L20 78 L30 72 L40 78 Z" fill="#7a2020"/>
+                        <path d="M30 50 L22 76 L30 70 L38 76 Z" fill="#a02828"/>
+                        <circle cx="30" cy="30" r="22" fill="none" stroke="#c9b87a" stroke-width="2"/>
+                        <circle cx="30" cy="30" r="18" fill="#2b2720" stroke="#c9b87a" stroke-width="1"/>
+                        <text x="30" y="35" text-anchor="middle" font-family="'Big Shoulders Stencil', sans-serif" font-weight="900" font-size="16" fill="#e8731a">II</text>
+                    </svg>
+                    <div class="honor__body">
+                        <div class="honor__rank">SECOND CLASS</div>
+                        <h3 class="honor__title">Multi-Agent AdTech Platform</h3>
+                        <p class="honor__citation">For conspicuous engineering in integrating RAG, SQL agents, ML forecasting, and multimodal interfaces under LangGraph orchestration &mdash; delivering intent-driven routing at scale for business analytics workloads.</p>
+                        <div class="honor__stack">LangGraph &middot; RAG &middot; SQL Agents &middot; ML Forecasting</div>
+                        <div class="honor__decoration">MERITORIOUS SERVICE</div>
+                    </div>
                 </article>
-                <article class="project">
-                    <div class="project__sig">#03</div>
-                    <h3 class="project__title">Golf Simulator CV</h3>
-                    <p class="project__body">Proprietary computer-vision algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage of a golf ball in flight. Achieved 87% benchmark accuracy against commercial launch monitors.</p>
-                    <div class="project__stack">OpenCV &middot; YOLO &middot; CUDA &middot; Python</div>
+
+                <article class="honor">
+                    <svg class="honor__medal" viewBox="0 0 60 80" aria-hidden="true">
+                        <path d="M30 50 L20 78 L30 72 L40 78 Z" fill="#7a2020"/>
+                        <path d="M30 50 L22 76 L30 70 L38 76 Z" fill="#a02828"/>
+                        <circle cx="30" cy="30" r="22" fill="none" stroke="#c9b87a" stroke-width="2"/>
+                        <circle cx="30" cy="30" r="18" fill="#2b2720" stroke="#c9b87a" stroke-width="1"/>
+                        <text x="30" y="35" text-anchor="middle" font-family="'Big Shoulders Stencil', sans-serif" font-weight="900" font-size="16" fill="#e8731a">III</text>
+                    </svg>
+                    <div class="honor__body">
+                        <div class="honor__rank">THIRD CLASS</div>
+                        <h3 class="honor__title">Golf Simulator CV</h3>
+                        <p class="honor__citation">Proprietary computer-vision algorithm estimating RPM, spin axis, and rotational metrics from high-FPS infrared footage. Accuracy verified against commercial launch monitors.</p>
+                        <div class="honor__stack">OpenCV &middot; YOLO &middot; CUDA &middot; Python</div>
+                        <div class="honor__decoration">87% BENCHMARK ACCURACY</div>
+                    </div>
                 </article>
-                <article class="project">
-                    <div class="project__sig">#04</div>
-                    <h3 class="project__title">SMS Sales Agent</h3>
-                    <p class="project__body">An SMS-based AI sales agent that automated lead qualification and scheduling end-to-end. Generated over 17,000 qualified leads for solar installation campaigns.</p>
-                    <div class="project__stack">LLM &middot; FastAPI &middot; Messaging &middot; Python</div>
+
+                <article class="honor">
+                    <svg class="honor__medal" viewBox="0 0 60 80" aria-hidden="true">
+                        <path d="M30 50 L20 78 L30 72 L40 78 Z" fill="#7a2020"/>
+                        <path d="M30 50 L22 76 L30 70 L38 76 Z" fill="#a02828"/>
+                        <circle cx="30" cy="30" r="22" fill="none" stroke="#c9b87a" stroke-width="2"/>
+                        <circle cx="30" cy="30" r="18" fill="#2b2720" stroke="#c9b87a" stroke-width="1"/>
+                        <text x="30" y="35" text-anchor="middle" font-family="'Big Shoulders Stencil', sans-serif" font-weight="900" font-size="16" fill="#e8731a">IV</text>
+                    </svg>
+                    <div class="honor__body">
+                        <div class="honor__rank">FOURTH CLASS</div>
+                        <h3 class="honor__title">SMS Sales Agent</h3>
+                        <p class="honor__citation">Engineered an SMS-based AI sales agent automating lead qualification and scheduling end-to-end for solar installation campaigns.</p>
+                        <div class="honor__stack">LLM &middot; FastAPI &middot; Messaging &middot; Python</div>
+                        <div class="honor__decoration">17,000+ QUALIFIED LEADS</div>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <section class="session" id="session-05">
-            <div class="session__card">
-                <div class="card__meta">05 / SKILLS</div>
-                <div class="card__title">THE TOOLKIT</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">what&rsquo;s on the holster</div>
+        <section class="dossier" id="dossier-05">
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;05</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">LOADOUT</span>
+                </div>
+                <h2 class="chapter__title">EQUIPMENT</h2>
+                <p class="chapter__epigraph">&ldquo;Inspect your kit before you move out.&rdquo;</p>
             </div>
-            <div class="arsenal">
-                <div class="arsenal__row">
-                    <div class="arsenal__label">LANGUAGES</div>
-                    <div class="arsenal__chips"><span>Python</span><span>SQL</span><span>C</span></div>
+
+            <div class="loadout">
+                <div class="loadout__row">
+                    <div class="loadout__slot">PRIMARY ARMS</div>
+                    <div class="loadout__items">
+                        <span class="kit">Python<em>98</em></span>
+                        <span class="kit">SQL<em>92</em></span>
+                        <span class="kit">C<em>70</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">AI &amp; ML</div>
-                    <div class="arsenal__chips"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>HuggingFace</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">SCOPED OPTICS</div>
+                    <div class="loadout__items">
+                        <span class="kit">PyTorch<em>93</em></span>
+                        <span class="kit">TensorFlow<em>85</em></span>
+                        <span class="kit">Scikit-learn<em>90</em></span>
+                        <span class="kit">LangChain<em>95</em></span>
+                        <span class="kit">LangGraph<em>95</em></span>
+                        <span class="kit">LlamaIndex<em>88</em></span>
+                        <span class="kit">HuggingFace<em>90</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">GENAI SYSTEMS</div>
-                    <div class="arsenal__chips"><span>RAG</span><span>Multi-Agent</span><span>LLM Evaluation</span><span>Semantic Layers</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">HEAVY ORDNANCE</div>
+                    <div class="loadout__items">
+                        <span class="kit">RAG<em>96</em></span>
+                        <span class="kit">Multi-Agent<em>94</em></span>
+                        <span class="kit">LLM Evaluation<em>92</em></span>
+                        <span class="kit">Semantic Layers<em>95</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">DATABASES</div>
-                    <div class="arsenal__chips"><span>PostgreSQL</span><span>MySQL</span><span>MSSQL</span><span>MongoDB</span><span>Pinecone</span><span>Milvus</span><span>Weaviate</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">FIELD RADIOS</div>
+                    <div class="loadout__items">
+                        <span class="kit">PostgreSQL<em>90</em></span>
+                        <span class="kit">MySQL<em>85</em></span>
+                        <span class="kit">MSSQL<em>85</em></span>
+                        <span class="kit">MongoDB<em>88</em></span>
+                        <span class="kit">Pinecone<em>85</em></span>
+                        <span class="kit">Milvus<em>80</em></span>
+                        <span class="kit">Weaviate<em>80</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">AI DEV TOOLS</div>
-                    <div class="arsenal__chips"><span>GitHub Copilot</span><span>Claude Code</span><span>OpenAI Codex</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">DEV KIT</div>
+                    <div class="loadout__items">
+                        <span class="kit">GitHub Copilot<em>95</em></span>
+                        <span class="kit">Claude Code<em>95</em></span>
+                        <span class="kit">OpenAI Codex<em>90</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">INFRA &amp; BACKEND</div>
-                    <div class="arsenal__chips"><span>FastAPI</span><span>Docker</span><span>CUDA</span><span>Git</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">ENGINEERING CORPS</div>
+                    <div class="loadout__items">
+                        <span class="kit">FastAPI<em>93</em></span>
+                        <span class="kit">Docker<em>85</em></span>
+                        <span class="kit">CUDA<em>75</em></span>
+                        <span class="kit">Git<em>95</em></span>
+                    </div>
                 </div>
-                <div class="arsenal__row">
-                    <div class="arsenal__label">COMPUTER VISION</div>
-                    <div class="arsenal__chips"><span>OpenCV</span><span>Ultralytics YOLO</span></div>
+                <div class="loadout__row">
+                    <div class="loadout__slot">RECONNAISSANCE</div>
+                    <div class="loadout__items">
+                        <span class="kit">OpenCV<em>88</em></span>
+                        <span class="kit">Ultralytics YOLO<em>86</em></span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="session session--outro" id="session-06">
-            <div class="session__card">
-                <div class="card__meta">06 / CONTACT</div>
-                <div class="card__title">GET IN TOUCH</div>
-                <div class="card__rule"></div>
-                <div class="card__sub">signals across the frontier</div>
+        <!-- The only easy day was yesterday. -->
+        <section class="dossier dossier--outro" id="dossier-06">
+            <div class="chapter">
+                <div class="chapter__meta">
+                    <span class="chapter__num">DOSSIER&nbsp;06</span>
+                    <span class="chapter__sep">&mdash;</span>
+                    <span class="chapter__place">COMMUNIQU&Eacute;</span>
+                </div>
+                <h2 class="chapter__title">OPEN CHANNEL</h2>
+                <p class="chapter__epigraph">&ldquo;Signals across the frontier.&rdquo;</p>
             </div>
-            <div class="contact">
-                <p class="contact__lead">Got a bounty worth chasing?</p>
-                <ul class="contact__links">
-                    <li><a href="mailto:prakhar.luke@gmail.com"><span class="link__key">EMAIL</span><span class="link__val">prakhar.luke@gmail.com</span></a></li>
-                    <li><a href="tel:+918077613315"><span class="link__key">PHONE</span><span class="link__val">+91 80776 13315</span></a></li>
-                    <li><a href="https://www.linkedin.com/in/prakhar-bhandari-luke" target="_blank" rel="noopener"><span class="link__key">LINKEDIN</span><span class="link__val">/in/prakhar-bhandari-luke</span></a></li>
-                    <li><a href="https://github.com/prakhar-luke-dev" target="_blank" rel="noopener"><span class="link__key">GITHUB</span><span class="link__val">/prakhar-luke-dev</span></a></li>
-                    <li><a href="./resume/Prakhar_resume_feb26.pdf" target="_blank"><span class="link__key">R&Eacute;SUM&Eacute;</span><span class="link__val">Prakhar_resume_feb26.pdf</span></a></li>
+
+            <div class="comms">
+                <ul class="comms__links">
+                    <li>
+                        <a href="mailto:prakhar.luke@gmail.com">
+                            <span class="comms__channel">CHANNEL</span>
+                            <span class="comms__type">EMAIL</span>
+                            <span class="comms__freq">prakhar.luke@gmail.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+918077613315">
+                            <span class="comms__channel">CHANNEL</span>
+                            <span class="comms__type">VOICE</span>
+                            <span class="comms__freq">+91 80776 13315</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/prakhar-bhandari-luke" target="_blank" rel="noopener">
+                            <span class="comms__channel">CHANNEL</span>
+                            <span class="comms__type">LINKEDIN</span>
+                            <span class="comms__freq">/in/prakhar-bhandari-luke</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/prakhar-luke-dev" target="_blank" rel="noopener">
+                            <span class="comms__channel">CHANNEL</span>
+                            <span class="comms__type">GITHUB</span>
+                            <span class="comms__freq">/prakhar-luke-dev</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./resume/Prakhar_resume_feb26.pdf" target="_blank">
+                            <span class="comms__channel">CHANNEL</span>
+                            <span class="comms__type">DOSSIER (PDF)</span>
+                            <span class="comms__freq">Prakhar_resume_feb26.pdf</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
-            <!-- You're gonna carry that weight. -->
-            <div class="outro">
-                <p class="outro__text"><em>See you</em> <span class="outro__cowboy">space cowboy</span><span class="outro__dots">&hellip;</span></p>
+
+            <div class="endcard">
+                <p class="endcard__line">END OF DISPATCH.</p>
+                <p class="endcard__sub">&mdash; 41st Conservation Regiment, out. &mdash;</p>
             </div>
         </section>
 
