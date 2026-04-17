@@ -3,7 +3,7 @@
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const isTouch = window.matchMedia('(hover: none)').matches;
+    const isTouch  = window.matchMedia('(hover: none)').matches;
 
     // For the curious who open DevTools.
     console.log(
@@ -13,7 +13,7 @@
     );
 
     /* ──────────────────────────────────────────────────────────
-       EMBER FIELD — rising ember particles
+       EMBER FIELD
        ────────────────────────────────────────────────────────── */
     class EmberField {
         constructor(canvas) {
@@ -31,9 +31,9 @@
         resize() {
             this.w = window.innerWidth;
             this.h = window.innerHeight;
-            this.canvas.width = this.w * this.dpr;
+            this.canvas.width  = this.w * this.dpr;
             this.canvas.height = this.h * this.dpr;
-            this.canvas.style.width = this.w + 'px';
+            this.canvas.style.width  = this.w + 'px';
             this.canvas.style.height = this.h + 'px';
             this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
         }
@@ -53,7 +53,7 @@
                 r: Math.random() * 1.6 + 0.4,
                 life: Math.random(),
                 lifeSpeed: 0.002 + Math.random() * 0.005,
-                hot: Math.random() > 0.85, // rare brighter ember
+                hot: Math.random() > 0.85,
             };
         }
 
@@ -72,7 +72,7 @@
                 e.x += e.vx;
                 e.y += e.vy;
                 e.life += e.lifeSpeed;
-                e.vx += (Math.random() - 0.5) * 0.04; // shimmer
+                e.vx += (Math.random() - 0.5) * 0.04;
 
                 if (e.y < -10 || e.life > 1) {
                     this.embers[i] = this.makeEmber(false);
@@ -83,39 +83,41 @@
                 const alpha = (1 - e.life) * flicker;
 
                 ctx.beginPath();
-                ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
                 if (e.hot) {
                     const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
-                    grad.addColorStop(0, `rgba(255, 200, 120, ${alpha * 0.95})`);
-                    grad.addColorStop(0.4, `rgba(232, 115, 26, ${alpha * 0.7})`);
-                    grad.addColorStop(1, 'rgba(232, 115, 26, 0)');
+                    grad.addColorStop(0,   `rgba(255, 200, 120, ${alpha * 0.95})`);
+                    grad.addColorStop(0.4, `rgba(232, 115, 26,  ${alpha * 0.7})`);
+                    grad.addColorStop(1,   'rgba(232, 115, 26, 0)');
                     ctx.fillStyle = grad;
                     ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2);
                 } else {
                     ctx.fillStyle = `rgba(232, 115, 26, ${alpha * 0.85})`;
+                    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
                 }
                 ctx.fill();
             }
             requestAnimationFrame((t2) => this.tick(t2));
         }
 
-        start() { requestAnimationFrame((t) => this.tick(t)); }
+        start()    { requestAnimationFrame((t) => this.tick(t)); }
         snapshot() { this.tick(performance.now()); }
     }
 
     const emberCanvas = document.getElementById('embers');
-    let emberField = null;
     if (emberCanvas) {
-        emberField = new EmberField(emberCanvas);
-        if (prefersReducedMotion) emberField.snapshot();
-        else emberField.start();
+        const field = new EmberField(emberCanvas);
+        if (prefersReducedMotion) field.snapshot();
+        else field.start();
     }
 
     /* ──────────────────────────────────────────────────────────
-       CINEMATIC BARS — start closed, retract after intro
+       CINEMATIC BARS
+       Default state in CSS is "retracted" (off-screen). JS only closes
+       them during the intro, then opens them again when intro dismisses.
        ────────────────────────────────────────────────────────── */
     const bars = document.querySelector('.cine-bars');
-    function retractBars() { if (bars) bars.classList.add('is-retracted'); }
+    function frameIntro()  { if (bars) bars.classList.add('is-intro-framing'); }
+    function retractBars() { if (bars) bars.classList.remove('is-intro-framing'); }
     function snapBars() {
         if (!bars || prefersReducedMotion) return;
         bars.classList.add('is-snapping');
@@ -123,7 +125,7 @@
     }
 
     /* ──────────────────────────────────────────────────────────
-       INTRO — typewriter lines + progress bar + white flash
+       INTRO — "THIS IS A WORK OF FICTION" → progress → flash
        ────────────────────────────────────────────────────────── */
     const intro = document.getElementById('intro');
     const INTRO_SEEN_KEY = 'bf1.introSeen';
@@ -131,10 +133,10 @@
     function runIntro() {
         const line1 = intro.querySelector('.intro__line--1');
         const line2 = intro.querySelector('.intro__line--2');
-        const progress = intro.querySelector('.intro__progress');
+        const progress     = intro.querySelector('.intro__progress');
         const progressFill = intro.querySelector('.intro__progress-fill');
-        const progressPct = intro.querySelector('.intro__progress-pct');
-        const skip = intro.querySelector('.intro__skip');
+        const progressPct  = intro.querySelector('.intro__progress-pct');
+        const skip         = intro.querySelector('.intro__skip');
 
         let cancelled = false;
 
@@ -168,24 +170,27 @@
             requestAnimationFrame(tick);
         });
 
-        function cancel() {
-            cancelled = true;
-            dismissIntro();
-        }
+        function cancel() { cancelled = true; dismissIntro(); }
 
         intro.addEventListener('click', cancel);
         if (skip) skip.addEventListener('click', (e) => { e.stopPropagation(); cancel(); });
 
         (async () => {
-            await waitFor(300);
-            await typeTo(line1, 'YOU ARE NOT EXPECTED TO SURVIVE.', 45);
-            await waitFor(700);
-            await typeTo(line2, 'DOSSIER INBOUND — 2026', 55);
             await waitFor(250);
+            await typeTo(line1, 'PRAKHAR BHANDARI', 55);
+            await waitFor(400);
+            await typeTo(line2, 'AI Systems Engineer — Portfolio', 30);
+            await waitFor(400);
             await runProgress();
-            await waitFor(250);
+            await waitFor(200);
             if (!cancelled) dismissIntro();
         })();
+
+        // Safety timeout — guarantees the intro never gets stuck on
+        // unreliable mobile connections or broken promises.
+        setTimeout(() => {
+            if (intro && !intro.classList.contains('is-done')) cancel();
+        }, 8000);
     }
 
     function dismissIntro() {
@@ -198,41 +203,60 @@
     if (intro) {
         if (prefersReducedMotion || sessionStorage.getItem(INTRO_SEEN_KEY)) {
             intro.remove();
-            retractBars();
         } else {
             sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+            frameIntro();
             runIntro();
         }
-    } else {
-        retractBars();
     }
 
     /* ──────────────────────────────────────────────────────────
-       CHAPTER REVEAL — triggers shake + snap-bars
+       ANTHOLOGY COVER + PICKER reveal
        ────────────────────────────────────────────────────────── */
-    const chapters = document.querySelectorAll('.chapter');
-    const chapterIO = new IntersectionObserver((entries) => {
+    const coverReveals = [
+        document.querySelector('.anthology__cover'),
+        document.querySelector('.picker'),
+    ].filter(Boolean);
+
+    if (coverReveals.length) {
+        const coverIO = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-visible');
+                    coverIO.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        coverReveals.forEach((el) => coverIO.observe(el));
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       TITLE CARDS — dramatic reveal + cine-bar snap
+       ────────────────────────────────────────────────────────── */
+    const titleCards = document.querySelectorAll('.title-card__frame');
+    const titleIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
             if (e.isIntersecting) {
                 e.target.classList.add('is-visible');
                 snapBars();
-                chapterIO.unobserve(e.target);
+                titleIO.unobserve(e.target);
             }
         });
-    }, { threshold: 0.3, rootMargin: '0px 0px -60px 0px' });
-    chapters.forEach((c) => chapterIO.observe(c));
+    }, { threshold: 0.3, rootMargin: '0px 0px -80px 0px' });
+    titleCards.forEach((c) => titleIO.observe(c));
 
     /* ──────────────────────────────────────────────────────────
-       GENERIC REVEALS — diary paragraphs, deployments, honors, loadout rows, comms
+       MISSIONS + CODEX entries + STORY BODY + END CARD reveals
        ────────────────────────────────────────────────────────── */
     const revealTargets = [
-        ...document.querySelectorAll('.diary > *'),
-        ...document.querySelectorAll('.deployment'),
-        ...document.querySelectorAll('.honor'),
-        ...document.querySelectorAll('.loadout__row'),
+        ...document.querySelectorAll('.mission'),
+        ...document.querySelectorAll('.codex__entry'),
+        ...document.querySelectorAll('.story-body > *'),
+        ...document.querySelectorAll('.war-story__epilogue > *'),
         ...document.querySelectorAll('.comms > *'),
+        ...document.querySelectorAll('.chapter-intro__lead'),
+        ...document.querySelectorAll('.currently__body p'),
     ];
-    revealTargets.forEach((el) => el.classList.add('reveal'));
 
     const revealIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
@@ -244,9 +268,6 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     revealTargets.forEach((el) => revealIO.observe(el));
 
-    /* ──────────────────────────────────────────────────────────
-       END-CARD fade-in
-       ────────────────────────────────────────────────────────── */
     const endcardBits = document.querySelectorAll('.endcard__line, .endcard__sub');
     if (endcardBits.length) {
         const endIO = new IntersectionObserver((entries) => {
@@ -261,7 +282,7 @@
     }
 
     /* ──────────────────────────────────────────────────────────
-       TYPEWRITER — the diary lead
+       TYPEWRITER — the prologue lead line
        ────────────────────────────────────────────────────────── */
     const typewriterTargets = document.querySelectorAll('[data-typewriter]');
     typewriterTargets.forEach((el) => {
@@ -300,7 +321,7 @@
         const MAX = 10;
 
         document.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * -MAX;
+            targetX = (e.clientX / window.innerWidth  - 0.5) * -MAX;
             targetY = (e.clientY / window.innerHeight - 0.5) * -MAX;
         });
 
@@ -314,7 +335,14 @@
     }
 
     /* ──────────────────────────────────────────────────────────
-       RADIO TOGGLE — reveal only if audio file exists
+       PICKER TILE CLICK — snap cine-bars on nav
+       ────────────────────────────────────────────────────────── */
+    document.querySelectorAll('.tile, .picker__begin').forEach((el) => {
+        el.addEventListener('click', () => { snapBars(); });
+    });
+
+    /* ──────────────────────────────────────────────────────────
+       RADIO TOGGLE — reveal only if audio exists
        ────────────────────────────────────────────────────────── */
     const radioBtn = document.getElementById('radio-toggle');
     const radioAudio = document.getElementById('radio-audio');
